@@ -5,7 +5,7 @@ import sys
 
 from .documents import DocumentError, SCENARIOS, read_file, read_scenario, read_stream
 from .receipt import verify
-from .workflow import STAGES, WorkflowError, probe, run
+from .workflow import DESKS, STAGES, WorkflowError, probe, run
 
 
 def parser() -> ArgumentParser:
@@ -18,7 +18,7 @@ def parser() -> ArgumentParser:
     resolve.add_argument("--stop-at", choices=STAGES)
     resolve.add_argument("--summary", action="store_true", help="只显示决策及核对指纹")
     stage = commands.add_parser("inspect", help="独立运行某个业务阶段")
-    stage.add_argument("stage", choices=STAGES)
+    stage.add_argument("stage", choices=[*STAGES, *DESKS])
     stage.add_argument("--input", type=Path)
     review = commands.add_parser("verify", help="核对已有决策单及原始单据指纹")
     review.add_argument("receipt", type=Path)

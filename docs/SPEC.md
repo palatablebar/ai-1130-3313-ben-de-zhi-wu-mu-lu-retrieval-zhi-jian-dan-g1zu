@@ -46,6 +46,18 @@
 
 可复算核对项 `decision`、`version`、`restricted`。
 
+## 工作台功能
+
+### `retest_desk`
+
+按班次名额给排序退步的查询派复测工单，不进入签批流水线，由工作台单独调用。
+
+首个合规命中跌出首屏（`after.rr` 为 0）的急单优先；其余候选按所属苗区连续未派单班次数降序，查询标识字典序兜底。同名异区查询按（查询, 地区）各自结单，复测结论必须挂在台账中同查询同地区的工单上，跨查询或跨地区互用不予结单。索引更新只有改变了该查询的首屏（`variant` 去重截断后的首页），旧复测结论才失效并允许重新派单。同班重跑时台账中本班已派工单原样复用，名额只核销一次；`shift_log_append` 给出应追加进台账的新派单。结单追溯见 `closed[].closed_by`，记录结单所用的索引版本、首屏指纹、班次与结论。
+
+输入字段 `pairwise_checks`（rows）、`variant`（obj）、`max_rank`（int）、`changed_index`（str）、`shift`（str）、`quota`（int）、`shift_log`（rows）、`retest_archive`（rows）。
+
+可复算核对项 `retest_board.quota.remaining`、`retest_board.orders.0.ticket`。
+
 ## 单据与核对
 
 `rows` 是由对象组成的数组，`obj` 是键值对象，`words` 是字符串数组，`ints` 是整数数组。数值须有限。快照中的后续字段由前序模块派生。

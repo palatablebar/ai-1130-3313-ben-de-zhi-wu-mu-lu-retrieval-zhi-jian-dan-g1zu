@@ -1,0 +1,151 @@
+{
+  "pairwise_checks": [
+    {
+      "query": "Q1",
+      "region": "海岸",
+      "before": {
+        "rr": 0.5,
+        "restricted": [],
+        "returned": 2
+      },
+      "after": {
+        "rr": 0,
+        "restricted": [],
+        "returned": 3
+      }
+    },
+    {
+      "query": "Q2",
+      "region": "海岸",
+      "before": {
+        "rr": 0.5,
+        "restricted": [],
+        "returned": 2
+      },
+      "after": {
+        "rr": 0.25,
+        "restricted": [],
+        "returned": 3
+      }
+    },
+    {
+      "query": "Q3",
+      "region": "山麓",
+      "before": {
+        "rr": 1.0,
+        "restricted": [],
+        "returned": 1
+      },
+      "after": {
+        "rr": 0.5,
+        "restricted": [],
+        "returned": 3
+      }
+    },
+    {
+      "query": "Q4",
+      "region": "山麓",
+      "before": {
+        "rr": 1.0,
+        "restricted": [],
+        "returned": 1
+      },
+      "after": {
+        "rr": 1.0,
+        "restricted": [],
+        "returned": 1
+      }
+    },
+    {
+      "query": "Q5",
+      "region": "山麓",
+      "before": {
+        "rr": 0.5,
+        "restricted": [],
+        "returned": 2
+      },
+      "after": {
+        "rr": 0.25,
+        "restricted": [],
+        "returned": 3
+      }
+    }
+  ],
+  "variant": {
+    "Q1": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "Q2": [
+      "A",
+      "IV-local",
+      "B"
+    ],
+    "Q3": [
+      "C",
+      "UL-9",
+      "D"
+    ],
+    "Q4": [
+      "UL-9"
+    ],
+    "Q5": [
+      "E",
+      "GR-1"
+    ]
+  },
+  "max_rank": 3,
+  "changed_index": "nursery-35",
+  "shift": "S-104",
+  "quota": 2,
+  "shift_log": [
+    {
+      "shift": "S-101",
+      "query": "Q8",
+      "region": "山麓",
+      "ticket": "RT-a86a2ccb5e55"
+    },
+    {
+      "shift": "S-102",
+      "query": "Q3",
+      "region": "山麓",
+      "ticket": "RT-e3437538a7a1"
+    },
+    {
+      "shift": "S-103",
+      "query": "Q5",
+      "region": "山麓",
+      "ticket": "RT-f4176f79e20b"
+    }
+  ],
+  "retest_archive": [
+    {
+      "ticket": "RT-f4176f79e20b",
+      "query": "Q5",
+      "region": "山麓",
+      "index": "nursery-35",
+      "screen_sha256": "c093108853016dbd24fa09f78daea1b66534485b8a4f45543906a8bd93cfaf38",
+      "shift": "S-103",
+      "verdict": "PASS"
+    },
+    {
+      "ticket": "RT-e3437538a7a1",
+      "query": "Q3",
+      "region": "山麓",
+      "index": "nursery-34",
+      "screen_sha256": "00a5c952fa4677584f73a1b53a03b9a716d27f85dd84b4833dc4a782f17d6da5",
+      "shift": "S-102",
+      "verdict": "FAIL"
+    },
+    {
+      "ticket": "RT-f4176f79e20b",
+      "query": "Q4",
+      "region": "山麓",
+      "index": "nursery-35",
+      "screen_sha256": "00a5c952fa4677584f73a1b53a03b9a716d27f85dd84b4833dc4a782f17d6da5",
+      "shift": "S-103",
+      "verdict": "PASS"
+    }
+  ]
+}

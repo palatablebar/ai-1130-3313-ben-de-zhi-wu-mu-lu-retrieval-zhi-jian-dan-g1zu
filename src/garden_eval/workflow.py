@@ -5,6 +5,7 @@ from .taxon_judgment import service as taxon_judgment
 from .catalog_comparison import service as catalog_comparison
 from .risk_cohorts import service as risk_cohorts
 from .release_dossier import service as release_dossier
+from .retest_desk import service as retest_desk
 from .documents import read_scenario
 from .receipt import seal
 
@@ -16,6 +17,11 @@ STAGES = MappingProxyType(
         "catalog_comparison": catalog_comparison,
         "risk_cohorts": risk_cohorts,
         "release_dossier": release_dossier,
+    }
+)
+DESKS = MappingProxyType(
+    {
+        "retest_desk": retest_desk,
     }
 )
 CASE_FIELDS = frozenset(
@@ -72,10 +78,12 @@ def run(values: dict, *, stop_at: str | None = None) -> dict:
 
 
 def probe(name: str, values: dict | None) -> dict:
-    module = STAGES.get(name)
+    module = STAGES.get(name) or DESKS.get(name)
     if module is None:
         raise WorkflowError("UNKNOWN_STAGE", name)
     if values is None:
+        if name not in STAGES:
+            raise WorkflowError("DOCUMENT_REQUIRED", name)
         base = read_scenario("regular")
         for upstream in tuple(STAGES)[: tuple(STAGES).index(name)]:
             base.update(STAGES[upstream].execute(base))

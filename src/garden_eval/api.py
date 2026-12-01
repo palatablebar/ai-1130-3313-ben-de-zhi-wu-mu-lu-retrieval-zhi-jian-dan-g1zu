@@ -9,7 +9,7 @@ from pydantic import JsonValue
 from . import __version__
 from .documents import DocumentError, read_scenario
 from .receipt import verify
-from .workflow import STAGES, WorkflowError, probe, run
+from .workflow import DESKS, STAGES, WorkflowError, probe, run
 
 
 app = FastAPI(title="本地植物目录检索质检单", version=__version__)
@@ -64,6 +64,9 @@ def register_stage(name, module):
 
 for stage, service in STAGES.items():
     register_stage(stage, service)
+
+for desk, service in DESKS.items():
+    register_stage(desk, service)
 
 
 if 1:
