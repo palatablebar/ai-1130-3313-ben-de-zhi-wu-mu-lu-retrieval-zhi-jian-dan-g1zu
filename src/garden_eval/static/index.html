@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>苗圃目录签批</title><link rel="stylesheet" href="/static/theme.css"><script src="/static/desk.js" defer></script></head>
+<body><nav><a href="#brief">签批摘要</a><a href="#regions">地区指标</a><a href="#records">逐条证据</a></nav><main>
+<header><div><p>上架管理 / 复核单</p><h1>苗圃检索签批</h1></div><form><label for="scenario">检索版本</label><select id="scenario" name="scenario"><option value="regular">待上线版本</option><option value="exception">禁售复查版本</option></select><button type="submit">生成质检单</button><button id="print" type="button">打印</button></form></header>
+<dl id="metrics" class="kpis"></dl><div class="folio"><section class="panel" id="brief"><h2>签批</h2><p id="state" role="status">核对目录中</p><ul id="issues"></ul></section><section class="panel" id="regions"><h2>地区覆核</h2><ul id="region-values"></ul></section><section class="panel" id="records"><h2>检索证据<sup>1</sup></h2><ol id="evidence"></ol></section></div>
+<footer><p><sup>1</sup> 证据记录对应质检时可见的金标。</p><p id="receipt"></p></footer></main></body></html>

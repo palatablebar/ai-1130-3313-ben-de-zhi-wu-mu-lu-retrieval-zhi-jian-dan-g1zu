@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "key": "Q1",
+      "term": "花叶",
+      "region": "海岸"
+    },
+    {
+      "key": "Q2",
+      "term": "常春藤",
+      "region": "海岸"
+    },
+    {
+      "key": "Q3",
+      "term": "白榆",
+      "region": "山麓"
+    }
+  ],
+  "judgments": [
+    {
+      "term": "花叶",
+      "region": "海岸",
+      "item": "GR-1",
+      "legal": true,
+      "as_at": 2
+    },
+    {
+      "term": "常春藤",
+      "region": "海岸",
+      "item": "IV-local",
+      "legal": true,
+      "as_at": 2
+    },
+    {
+      "term": "常春藤",
+      "region": "海岸",
+      "item": "IV-import",
+      "legal": false,
+      "as_at": 2
+    },
+    {
+      "term": "白榆",
+      "region": "山麓",
+      "item": "UL-9",
+      "legal": true,
+      "as_at": 5
+    }
+  ],
+  "frozen_day": 8,
+  "control": {
+    "Q1": [
+      "X",
+      "GR-1"
+    ],
+    "Q2": [
+      "IV-import",
+      "IV-local"
+    ],
+    "Q3": [
+      "UL-9"
+    ]
+  },
+  "variant": {
+    "Q1": [
+      "GR-1"
+    ],
+    "Q2": [
+      "IV-import",
+      "IV-local"
+    ],
+    "Q3": [
+      "UL-9"
+    ]
+  },
+  "max_rank": 3,
+  "min_region_gain": 0,
+  "max_restricted": 0,
+  "changed_index": "nursery-34"
+}
